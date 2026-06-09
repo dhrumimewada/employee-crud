@@ -1,58 +1,206 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Employee Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based Employee Management System that allows users to manage employee records with Create, Read, Update, and Delete (CRUD) functionality.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Employee Management
+- Add new employees
+- Edit existing employee details
+- Delete employees
+- View employee listing
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Employee Information
+- Full Name
+- Employee Code
+- Department
+- Manager
+- Joining Date
+- Email Address
+- Phone Number
+- Address
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Search & Filters
+- Search employees by name
+- Filter by department
+- Filter by manager
+- Filter by joining date range
 
-## Learning Laravel
+### Pagination
+- Previous / Next navigation
+- Optimized employee listing
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Validation
+- Required field validation
+- Email format validation
+- Employee code format validation
+- Phone number validation
+- Client-side validation using Parsley.js
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Technology Stack
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- Laravel 13
+- PHP 8.3+
+- MySQL
+- Blade Templates
+- jQuery
+- Parsley.js
+- HTML5
+- CSS3
 
-## Agentic Development
+## Installation
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Clone Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <repository-url>
+cd employee-management-system
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependencies
 
-## Contributing
+```bash
+composer install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Configure Environment
 
-## Code of Conduct
+Copy the environment file:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+```
 
-## Security Vulnerabilities
+Update database settings in `.env`:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=employee_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## License
+### 4. Generate Application Key
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan key:generate
+```
+
+### 5. Run Migrations
+
+```bash
+php artisan migrate
+```
+
+### 6. Seed Master Data (Optional)
+
+```bash
+php artisan db:seed
+```
+
+### 7. Start Development Server
+
+```bash
+php artisan serve
+```
+
+Application URL:
+
+```
+http://127.0.0.1:8000
+```
+
+## Database Structure
+
+### Employees
+| Field | Type |
+|---------|---------|
+| id | bigint |
+| full_name | string |
+| employee_code | string |
+| department_id | foreign key |
+| manager_id | foreign key |
+| joining_date | date |
+| email | string |
+| phone_number | string |
+| address | text |
+| created_at | timestamp |
+| updated_at | timestamp |
+
+### Departments
+| Field | Type |
+|---------|---------|
+| id | bigint |
+| department_name | string |
+
+### Managers
+| Field | Type |
+|---------|---------|
+| id | bigint |
+| manager_name | string |
+
+## Project Structure
+
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   └── Requests/
+├── Models/
+│   ├── Employee.php
+│   ├── Department.php
+│   └── Manager.php
+
+resources/
+└── views/
+    └── dashboard.blade.php
+
+public/
+└── css/
+    └── custom.css
+
+routes/
+└── web.php
+```
+
+## Validation Rules
+
+### Full Name
+- Required
+- Minimum 3 characters
+
+### Employee Code
+- Required
+- Letters, numbers, and hyphens only
+
+### Department
+- Required
+
+### Manager
+- Required
+
+### Joining Date
+- Required
+
+### Email
+- Must be valid email format
+
+### Phone Number
+- Numbers and common phone symbols only
+
+## Available Operations
+
+| Action | Description |
+|----------|-------------|
+| Create | Add a new employee |
+| Read | View employee list |
+| Update | Modify employee details |
+| Delete | Remove employee record |
+| Search | Search by employee name |
+| Filter | Filter by department, manager, date |
+
+## Author
+
+Developed using Laravel 13 and MySQL.
